@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KampuSale | Preloved & Kebutuhan Mahasiswa</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .neon-glow { text-shadow: 0 0 10px rgba(99, 102, 241, 0.6); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="border-b border-slate-800 bg-slate-900/50 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400 neon-glow">
+                KampuSale<span class="text-pink-500">.</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold">
+                <a href="#" class="text-indigo-400 border-b-2 border-indigo-500 pb-1">Home</a>
+                <a href="#marketplace" class="text-slate-400 hover:text-white transition">Beli Kebutuhan</a>
+                <a href="#" onclick="alert('Fitur upload barang sedang dikembangkan!')" class="text-slate-400 hover:text-white transition">Mulai Jual</a>
+            </div>
+            <button class="bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 text-slate-950 font-bold px-5 py-2 rounded-full text-sm shadow-lg shadow-indigo-500/20 transition transform hover:-translate-y-0.5">
+                Masuk
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+        <span class="bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest">
+            Platform Dagang Anak Kampus
+        </span>
+        <h1 class="mt-6 text-4xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-b from-white to-slate-400 bg-clip-text text-transparent">
+            Uang Saku Tipis?<br>
+            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">KampuSale-in Aja!</span>
+        </h1>
+        <p class="mt-4 text-base sm:text-xl text-slate-400 max-w-2xl mx-auto">
+            Tempat aman buat mahasiswa nyari buku kuliah bekas, seragam bapel, atau mau nge-dana darurat dengan jual barang preloved-mu.
+        </p>
+        <div class="mt-8 flex justify-center">
+            <a href="#marketplace" class="bg-slate-800 border border-slate-700 hover:border-indigo-500 px-6 py-3 rounded-xl font-semibold transition shadow-lg hover:shadow-indigo-500/10">
+                Jelajahi Barang
+            </a>
+        </div>
+    </header>
+
+    <!-- MARKETPLACE SECTION -->
+    <main id="marketplace" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                <span class="w-3 h-3 bg-cyan-400 rounded-full animate-pulse"></span>
+                Barang Terbaru di Kampusmu
+            </h2>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- CARD 1: Buku -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-indigo-500/50 transition group flex flex-col justify-between">
+                <div>
+                    <div class="relative aspect-video bg-gradient-to-br from-indigo-950 to-slate-900 overflow-hidden flex items-center justify-center border-b border-slate-800">
+                        <span class="text-indigo-400/30 font-bold text-lg">[ Gambar Buku ]</span>
+                        <span class="absolute top-3 left-3 bg-indigo-500 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-md uppercase">Buku</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white group-hover:text-indigo-400 transition line-clamp-1">Kalkulus Edisi 9 Purcell</h3>
+                        <p class="text-xs text-slate-500 mt-1">Oleh: Dika (Teknik Elektro)</p>
+                        <p class="text-sm text-slate-400 mt-3 line-clamp-2">Kondisi 85% mulus, cuma ada sedikit coretan pensil di bab awal. Dijual karena udah lulus matkulnya.</p>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 border-t border-slate-800/50 mt-4 flex items-center justify-between">
+                    <span class="text-xl font-extrabold text-cyan-400">Rp 75.000</span>
+                    <button onclick="openModal('Kalkulus Edisi 9 Purcell', 'Rp 75.000', 'Dika (Teknik Elektro)', 'Kondisi 85% mulus, cuma ada sedikit coretan pensil di bab awal. Dijual karena udah lulus matkulnya.', '6281234567890')" class="bg-indigo-600/20 hover:bg-indigo-600 border border-indigo-500/30 hover:border-indigo-500 text-indigo-400 hover:text-slate-950 text-sm font-bold px-4 py-2 rounded-xl transition">
+                        Beli Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARD 2: Baju Pelatihan -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 transition group flex flex-col justify-between">
+                <div>
+                    <div class="relative aspect-video bg-gradient-to-br from-cyan-950 to-slate-900 overflow-hidden flex items-center justify-center border-b border-slate-800">
+                        <span class="text-cyan-400/30 font-bold text-lg">[ Gambar Baju ]</span>
+                        <span class="absolute top-3 left-3 bg-cyan-500 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-md uppercase">Bapel</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition line-clamp-1">Kemeja Bapel Putih - Size L</h3>
+                        <p class="text-xs text-slate-500 mt-1">Oleh: Sarah (Akuntansi)</p>
+                        <p class="text-sm text-slate-400 mt-3 line-clamp-2">Baru dipakai 3 kali pas ospek dan pelatihan raya. Kain tebal, ga ada noda kuning, wangi laundry.</p>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 border-t border-slate-800/50 mt-4 flex items-center justify-between">
+                    <span class="text-xl font-extrabold text-cyan-400">Rp 50.000</span>
+                    <button onclick="openModal('Kemeja Bapel Putih - Size L', 'Rp 50.000', 'Sarah (Akuntansi)', 'Baru dipakai 3 kali pas ospek dan pelatihan raya. Kain tebal, ga ada noda kuning, wangi laundry.', '6281234567891')" class="bg-cyan-600/20 hover:bg-cyan-600 border border-cyan-500/30 hover:border-cyan-500 text-cyan-400 hover:text-slate-950 text-sm font-bold px-4 py-2 rounded-xl transition">
+                        Beli Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARD 3: Kebutuhan Lain -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-pink-500/50 transition group flex flex-col justify-between">
+                <div>
+                    <div class="relative aspect-video bg-gradient-to-br from-pink-950 to-slate-900 overflow-hidden flex items-center justify-center border-b border-slate-800">
+                        <span class="text-pink-400/30 font-bold text-lg">[ Gambar Jas Lab ]</span>
+                        <span class="absolute top-3 left-3 bg-pink-500 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-md uppercase">Lainnya</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-white group-hover:text-pink-400 transition line-clamp-1">Jas Laboratorium Kimia</h3>
+                        <p class="text-xs text-slate-500 mt-1">Oleh: Rian (Farmasi)</p>
+                        <p class="text-sm text-slate-400 mt-3 line-clamp-2">Jas lab lengan panjang standar universitas. Minus kancing paling bawah lepas satu, sisanya aman terkendali.</p>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 border-t border-slate-800/50 mt-4 flex items-center justify-between">
+                    <span class="text-xl font-extrabold text-cyan-400">Rp 45.000</span>
+                    <button onclick="openModal('Jas Laboratorium Kimia', 'Rp 45.000', 'Rian (Farmasi)', 'Jas lab lengan panjang standar universitas. Minus kancing paling bawah lepas satu, sisanya aman terkendali.', '6281234567892')" class="bg-pink-600/20 hover:bg-pink-600 border border-pink-500/30 hover:border-pink-500 text-pink-400 hover:text-slate-950 text-sm font-bold px-4 py-2 rounded-xl transition">
+                        Beli Sekarang
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- INTERACTIVE MODAL (POP-UP DETIL BARANG) -->
+    <div id="productModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full overflow-hidden p-6 relative animate-in fade-in zoom-in duration-200">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+            
+            <!-- Modal Content -->
+            <div class="mb-2 text-xs font-bold uppercase tracking-wider text-indigo-400">Detail Produk</div>
+            <h3 id="modalTitle" class="text-2xl font-extrabold text-white mb-1">Nama Barang</h3>
+            <p id="modalSeller" class="text-xs text-slate-500 mb-4">Penjual: -</p>
+            
+            <div class="border-t border-b border-slate-800 py-4 mb-6">
+                <p class="text-xs text-slate-400 uppercase tracking-wider mb-1 font-semibold">Deskripsi:</p>
+                <p id="modalDesc" class="text-sm text-slate-300 leading-relaxed">Keterangan produk akan muncul di sini.</p>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="block text-xs text-slate-500">Harga Total</span>
+                    <span id="modalPrice" class="text-2xl font-black text-cyan-400">Rp 0</span>
+                </div>
+                <a id="modalWaLink" href="#" target="_blank" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-slate-950 font-extrabold px-6 py-3 rounded-xl text-sm shadow-lg shadow-emerald-500/10 transition transform hover:-translate-y-0.5">
+                    Hubungi via WA
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 bg-slate-900/30 py-6 text-center text-xs text-slate-500">
+        <p>&copy; 2026 KampuSale. Dibuat dengan semangat anti-dana-darurat mahasiswa.</p>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPT -->
+    <script>
+        function openModal(title, price, seller, desc, phone) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('modalSeller').innerText = "Penjual: " + seller;
+            document.getElementById('modalDesc').innerText = desc;
+            
+            // Format pesan teks otomatis untuk WhatsApp
+            const message = encodeURIComponent(`Halo, saya tertarik dengan barang "${title}" seharga ${price} yang kamu jual di KampuSale. Apakah masih ada?`);
+            document.getElementById('modalWaLink').href = `https://wa.me/${phone}?text=${message}`;
+            
+            // Tampilkan Modal
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Menutup modal jika user klik di luar area kotak modal
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
